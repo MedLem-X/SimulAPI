@@ -1,0 +1,68 @@
+SimulAPI 2.0.0 - Installation (Windows)
+======================================
+
+Ce dossier contient trois versions de SimulAPI, un simulateur
+pedagogique d'automates Zelio Logic (8 entrees, 4 sorties,
+4 memoires, 2 minuteries).
+
+TROIS VERSIONS
+--------------
+1-Version-Portable\
+   -> Double-cliquez sur : SimulAPI.exe
+      Utilisation immediate, cle USB, aucune installation.
+
+2-Version-Web\
+   -> Double-cliquez sur : Lancer.bat
+      (ou ouvrez index.html dans Chrome, Edge ou Firefox)
+      Aucun serveur ni installation.
+
+3-Version-Installable\
+   -> Double-cliquez sur : Installer_SimulAPI.exe
+      Installation avec raccourcis Bureau et menu Demarrer.
+
+POUR INSTALLER (recommande)
+---------------------------
+  3-Version-Installable\Installer_SimulAPI.exe
+
+  L'installation se fait pour l'utilisateur courant, sans droit
+  administrateur, dans %LOCALAPPDATA%\Programs\SimulAPI.
+
+POUR DESINSTALLER
+-----------------
+  Parametres Windows > Applications > SimulAPI
+  ou : Desinstaller_SimulAPI.exe (a la racine du paquet)
+  (le desinstallateur est aussi copie dans le dossier d'installation)
+
+UTILISATION RAPIDE
+------------------
+  - Cliquez sur une entree I1..I8 pour la commuter.
+  - Le bouton "Impulsion" applique un appui bref : il demarre
+    les sequences et les minuteries.
+  - Les minuteries avancent seules, sans deplacer la souris.
+  - L'onglet Programme permet d'ecrire des equations mixtes :
+        I1.I2 + I3.I4        (serie / parallele)
+        (I1 + Q1).!I2        (auto-maintien avec arret)
+        (I1 + I2).(I3 + I4)  (parentheses)
+  - Les onglets Exercices et Aide proposent 8 exercices guides
+    et deux traductions completes de GRAFCET.
+
+CONTENU DU DOSSIER
+------------------
+  SimulAPI.exe               : application portable
+  Installer_SimulAPI.exe     : installe SimulAPI sur le PC
+  Desinstaller_SimulAPI.exe  : desinstalle SimulAPI
+  README.md                  : documentation complete
+  LICENSE.txt                : licence
+  scripts\                   : installation PowerShell (option avancee)
+  1-Version-Portable\        : version portable + Lisez-moi.txt
+  2-Version-Web\             : version navigateur + Lisez-moi.txt
+  3-Version-Installable\     : programme d'installation + Lisez-moi.txt
+  build\                     : sources de compilation (developpeurs)
+
+INFORMATIONS
+------------
+  Produit   : SimulAPI
+  Version   : 2.0.0
+  Auteur    : Med Lemsyeh
+  Site      : https://www.joussour.ma
+  Licence   : Copyright (C) 2026 Med Lemsyeh
