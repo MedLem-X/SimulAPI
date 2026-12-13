@@ -1,0 +1,41 @@
+SimulAPI 2.0 — VERSION INSTALLABLE
+==================================
+
+Simulateur pédagogique d'automates Zelio Logic
+Propriétaire : Med Lemsyeh — https://www.joussour.ma
+Version : 2.0.0
+
+UTILISATION
+-----------
+1. Double-cliquer sur Installer_SimulAPI.exe.
+2. Choisir le dossier d'installation
+   (par défaut : %LOCALAPPDATA%\Programs\SimulAPI).
+3. Cocher les raccourcis souhaités, puis cliquer sur « Installer ».
+4. Cliquer sur « Terminer ».
+
+L'installateur crée :
+- un raccourci « SimulAPI » sur le Bureau ;
+- les raccourcis du menu Démarrer (application + désinstallateur) ;
+- une entrée dans Paramètres > Applications, avec désinstallateur.
+
+Aucun droit administrateur n'est requis (installation pour l'utilisateur courant).
+
+DÉSINSTALLATION
+---------------
+Paramètres > Applications > SimulAPI
+ou menu Démarrer > SimulAPI > Désinstaller SimulAPI.
+
+Les données locales sont conservées par défaut ; une case à cocher
+permet de les supprimer.
+
+INSTALLATION SILENCIEUSE
+------------------------
+Installer_SimulAPI.exe /S
+
+Options : /DIR="D:\Apps\SimulAPI"  /NODESKTOP  /NOSTARTMENU  /LAUNCH
+
+REMARQUE
+--------
+L'installateur n'est pas signé numériquement. Si Windows SmartScreen
+l'affiche après un téléchargement : Informations complémentaires >
+Exécuter quand même.
