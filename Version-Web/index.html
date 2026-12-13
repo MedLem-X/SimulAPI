@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SimulAPI — Simulateur pour automate Zelio</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>API</span><i></i></div>
+        <div class="brand-text">
+          <div class="brand-title">SimulAPI</div>
+          <div class="brand-sub">by Med Lemsyeh</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="version">v2.0.0</span>
+        <span class="status-pill"><span class="dot"></span>SIMULATION ACTIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ================= COLONNE GAUCHE ================= -->
+    <aside class="panel left-panel" aria-label="Entrées et sorties">
+      <section class="panel-block">
+        <h2 class="section-title">ENTRÉES</h2>
+        <p class="section-sub">Cliquez pour activer ou couper</p>
+        <div id="input-grid" class="io-grid"></div>
+        <div class="left-actions">
+          <button id="btn-all-off" class="btn ghost small" type="button">Tout couper</button>
+          <div class="impulse-row">
+            <select id="impulse-input" class="mini-select" aria-label="Entrée à impulser"></select>
+            <button id="btn-impulse" class="btn ghost small" type="button">Impulsion</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-block">
+        <h2 class="section-title">SORTIES</h2>
+        <div id="output-list" class="output-list"></div>
+      </section>
+
+      <section class="panel-block info-foot">
+        <strong>Simulateur Zelio simplifié</strong>
+        <span>8 entrées · 4 sorties · 4 mémoires · 2 minuteries</span>
+        <span class="muted">Les temps avancent même sans déplacer la souris.</span>
+      </section>
+    </aside>
+
+    <!-- ================= COLONNE CENTRALE ================= -->
+    <section class="center-panel">
+      <nav class="tabs" role="tablist" aria-label="Sections de l'application">
+        <button class="tab active" type="button" data-tab="programme" role="tab" aria-selected="true">Programme</button>
+        <button class="tab" type="button" data-tab="exercices" role="tab" aria-selected="false">Exercices</button>
+        <button class="tab" type="button" data-tab="aide" role="tab" aria-selected="false">Aide</button>
+        <button class="tab" type="button" data-tab="infos" role="tab" aria-selected="false">Infos</button>
+      </nav>
+
+      <div class="tab-content" id="tab-programme" role="tabpanel">
+        <div class="program-head">
+          <div class="program-title">
+            <h1>Schéma Zelio</h1>
+            <p>Le programme tourne en boucle. Les lignes vertes sont sous tension.</p>
+          </div>
+          <div class="program-actions">
+            <button id="btn-reset" class="btn secondary" type="button">Réinitialiser</button>
+            <select id="example-select" class="select wide" aria-label="Programme d'exemple"></select>
+            <button id="btn-add-rung" class="btn primary" type="button">+ Rangée</button>
+          </div>
+        </div>
+
+        <div id="exercise-banner" class="exercise-banner hidden" aria-live="polite"></div>
+
+        <div class="card schematic-card">
+          <div id="ladder-container" class="ladder-container"></div>
+        </div>
+
+        <div class="rung-heading">
+          <h2>Programme ladder</h2>
+          <span class="hint">ET = <code>.</code> · OU = <code>+</code> · NF = <code>!</code> · parenthèses autorisées</span>
+        </div>
+        <div id="rung-list" class="rung-list"></div>
+      </div>
+
+      <div class="tab-content hidden" id="tab-exercices" role="tabpanel">
+        <div class="program-head">
+          <div class="program-title">
+            <h1>Exercices guidés</h1>
+            <p>Chargez un exercice, suivez les indices, puis réalisez l'objectif dans le programme.</p>
+          </div>
+        </div>
+        <div id="exercise-list" class="exercise-list"></div>
+      </div>
+
+      <div class="tab-content hidden" id="tab-aide" role="tabpanel">
+        <div class="program-head">
+          <div class="program-title">
+            <h1>Aide et syntaxe</h1>
+            <p>Tout ce qu'il faut savoir pour écrire un programme ladder combinatoire.</p>
+          </div>
+        </div>
+
+        <div class="card help-card">
+          <h2>1. Contacts et bobines</h2>
+          <p>Un contact travail (NO) se ferme lorsque le signal est à 1. Un contact repos (NF) s'ouvre lorsqu'il est à 1.</p>
+          <div class="help-grid">
+            <div><code>I1</code><span>Contact NO de l'entrée I1</span></div>
+            <div><code>!I1</code><span>Contact NF de l'entrée I1</span></div>
+            <div><code>Q1</code><span>Contact NO de la sortie Q1</span></div>
+            <div><code>M1</code><span>Contact NO de la mémoire M1</span></div>
+            <div><code>T1</code><span>Contact de la minuterie T1 terminée</span></div>
+            <div><code>Q1 (S)</code><span>Bobine Set : mise à 1</span></div>
+          </div>
+        </div>
+
+        <div class="card help-card">
+          <h2>2. Écrire une équation mixte</h2>
+          <p>Le point <code>.</code> relie des contacts en série (ET). Le plus <code>+</code> place des branches en parallèle (OU). Les parenthèses changent l'ordre des opérations.</p>
+          <pre class="formula">I1.I2 + I3.I4          →  (I1 ET I2) OU (I3 ET I4)
+(I1 + Q1).!I2          →  auto-maintien avec arrêt
+(I1 + I2).(I3 + I4)    →  deux branches parallèles de deux contacts
+M1.T1                  →  étape M1 ET minuterie T1 terminée</pre>
+          <p>Priorité : <code>!</code> puis <code>.</code> puis <code>+</code>. En cas de doute, mettez des parenthèses.</p>
+        </div>
+
+        <div class="card help-card">
+          <h2>3. Minuteries et séquences</h2>
+          <p>Une bobine <code>T1</code> ou <code>T2</code> lance la temporisation lorsque sa condition est vraie. Le contact <code>T1</code> se ferme quand la durée est écoulée. La durée se règle dans la carte de la rangée.</p>
+          <p>Le simulateur est cadencé par une horloge interne : les minuteries avancent en continu, indépendamment des mouvements de la souris. Le bouton <strong>Impulsion</strong> simule un appui bref puis relâche automatiquement l'entrée.</p>
+        </div>
+
+        <div class="card help-card">
+          <h2>4. Traduire un GRAFCET</h2>
+          <p>Chaque étape du GRAFCET devient une mémoire (<code>M1</code>, <code>M2</code>, <code>M3</code>…). Les transitions sont des rangées qui mettent l'étape suivante à 1 et l'étape courante à 0.</p>
+          <pre class="formula">Étape M1 active     :  M1 → Q3
+Transition M1→M2    :  M1.T1 → M2 (Set) et M1 (Reset)
+Étape M2 active     :  M2 → Q1
+Transition M2→M3    :  M2.T2 → M3 (Set) et M2 (Reset)</pre>
+          <p>Les exemples <strong>Feux tricolores</strong> et <strong>Portail automatique</strong> sont des traductions complètes de GRAFCET en ladder.</p>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="tab-infos" role="tabpanel">
+        <div class="program-head">
+          <div class="program-title">
+            <h1>À propos de SimulAPI</h1>
+            <p>Simulateur pédagogique inspiré des automates Zelio Logic de Schneider Electric.</p>
+          </div>
+        </div>
+        <div class="card about-card">
+          <div class="about-logo"><span>API</span><i></i></div>
+          <h2>SimulAPI 2.0.0</h2>
+          <p>Un environnement simple pour découvrir la logique ladder, les mémoires, les minuteries et la traduction d'un GRAFCET en programme automate.</p>
+          <dl class="about-grid">
+            <dt>Propriétaire</dt><dd>Med Lemsyeh</dd>
+            <dt>Site web</dt><dd><a href="https://www.joussour.ma" target="_blank" rel="noopener">www.joussour.ma</a></dd>
+            <dt>Version</dt><dd>2.0.0 — édition 2026</dd>
+            <dt>Nouveautés</dt><dd>Expressions mixtes (a.b + c.d), GRAFCET, minuteries autonomes, affichage centré.</dd>
+          </dl>
+          <p class="muted">Application hors-ligne. Aucune connexion Internet n'est nécessaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLONNE DROITE ================= -->
+    <aside class="panel right-panel" aria-label="Écran, minuteries, mémoires et journal">
+      <section class="screen-card">
+        <div class="screen-head"><span>ÉCRAN ZELIO</span><span id="screen-run">RUN 00:00</span></div>
+        <div class="screen-line"><span class="screen-label">I</span><span id="screen-i" class="screen-bits">00000000</span></div>
+        <div class="screen-line">
+          <span class="screen-label">Q</span><span id="screen-q" class="screen-bits">0000</span>
+          <span id="screen-timers" class="screen-timers">T1: T2:</span>
+        </div>
+      </section>
+
+      <section class="panel-block">
+        <h2 class="section-title">MINUTERIES</h2>
+        <div id="timer-list" class="timer-list"></div>
+      </section>
+
+      <section class="panel-block">
+        <h2 class="section-title">MÉMOIRES</h2>
+        <div id="memory-grid" class="memory-grid"></div>
+      </section>
+
+      <section class="panel-block journal-block">
+        <div class="section-row">
+          <h2 class="section-title">JOURNAL</h2>
+          <button id="btn-clear-log" class="btn tiny ghost" type="button">Effacer</button>
+        </div>
+        <div id="journal" class="journal" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/ladder.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

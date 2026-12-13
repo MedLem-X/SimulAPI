@@ -1,0 +1,39 @@
+SimulAPI 2.0 — VERSION WEB
+==========================
+
+Simulateur pédagogique d'automates Zelio Logic
+Propriétaire : Med Lemsyeh — https://www.joussour.ma
+Version : 2.0.0
+
+UTILISATION
+-----------
+- Double-cliquer sur Lancer.bat
+  (ou ouvrir index.html dans un navigateur récent : Chrome, Edge, Firefox).
+
+Aucune installation, aucun serveur, aucune connexion Internet :
+tous les fichiers nécessaires sont dans ce dossier.
+
+CONTENU
+-------
+index.html      structure de la page, onglets, aide
+Lancer.bat      lancement Windows
+css/styles.css  thème sombre, mise en page centrée et responsive
+js/data.js      exemples, exercices, palettes de contacts
+js/ladder.js    analyseur d'expressions et rendu SVG du ladder
+js/engine.js    simulateur, minuteries, validation des exercices
+js/app.js       interface, éditeur, horloge de simulation (20 ms)
+
+FONCTIONNALITÉS
+---------------
+- Expressions mixtes : I1.I2 + I3.I4, (I1+Q1).!I2, parenthèses.
+- 8 programmes d'exemple dont 2 traductions de GRAFCET.
+- 8 exercices guidés avec validation automatique.
+- Minuteries indépendantes de la souris (horloge interne).
+- Sauvegarde automatique du programme dans le navigateur.
+
+IMPORTANT
+---------
+Conserver la structure des dossiers (index.html, css/, js/) :
+les fichiers sont liés entre eux par des chemins relatifs.
+
+Cette version fonctionne aussi en file:// (double-clic direct sur index.html).
