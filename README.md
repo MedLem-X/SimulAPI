@@ -75,6 +75,10 @@ Installer_SimulAPI.exe /S
 
 Options : /DIR="D:\Apps\SimulAPI"  /NODESKTOP  /NOSTARTMENU  /LAUNCH
 
+TELECHARGEMENT
+--------------
+[Télécharger ici](https://github.com/MedLem-X/SimulAPI/releases/tag/SimulAPI)
+
 REMARQUE
 --------
 L'installateur n'est pas signé numériquement. Si Windows SmartScreen
