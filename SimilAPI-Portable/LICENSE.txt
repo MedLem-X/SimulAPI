@@ -1,9 +1,0 @@
-SimulAPI - Simulateur pédagogique pour automate Zelio Logic
-Copyright (C) 2026 Med Lemsyeh
-
-Tous droits réservés.
-
-Ce logiciel est fourni à des fins pédagogiques. Toute redistribution ou
-modification doit conserver la mention de l'auteur.
-
-Site : https://www.joussour.ma
