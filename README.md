@@ -19,10 +19,6 @@ Aucune installation, aucun droit administrateur, aucune connexion Internet.
 SimulAPI 2.0 — VERSION INSTALLABLE
 ==================================
 
-Simulateur pédagogique d'automates Zelio Logic
-Propriétaire : Med Lemsyeh — https://www.joussour.ma
-Version : 2.0.0
-
 UTILISATION
 -----------
 1. Double-cliquer sur Installer_SimulAPI.exe.
